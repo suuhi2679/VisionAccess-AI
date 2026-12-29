@@ -1,5 +1,5 @@
 streamlit
-opencv-python
+opencv-python-headless
 numpy
 pillow
 easyocr
@@ -7,3 +7,5 @@ pandas
 langgraph
 python-dotenv
 google-genai
+plotly
+reportlab
