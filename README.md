@@ -139,3 +139,7 @@ VisionAccess AI demonstrates how a coordinated multi-agent architecture can supp
 ![alt text](image.png)
 or
 ![alt text](AdobeExpressPhotos_bb197d1f76a6438ab7ce97bebbf13d3e_CopyEdited.png)
+
+## Project Status
+
+Successfully deployed on Streamlit Community Cloud.
