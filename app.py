@@ -47,6 +47,41 @@ st.set_page_config(
     page_icon="👁️",
     layout="wide"
 )
+st.markdown("""
+<style>
+
+/* Main headings */
+h1, h2, h3 {
+    color: #1F2937 !important;
+    font-weight: 700 !important;
+}
+
+/* Normal text */
+p, label, span, div {
+    color: #374151;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: #2563EB !important;
+    color: white !important;
+    font-weight: 600 !important;
+    border: none !important;
+}
+
+/* Metric labels and values */
+
+[data-testid="stMetricLabel"] {
+    color: #374151 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #111827 !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 # ==========================================
 # 2. PROFESSIONAL UI STYLING
 # ==========================================
