@@ -101,19 +101,50 @@ st.markdown("""
 }
 
 /* Main headings */
-h1 {
-    color: #172554;
-    font-weight: 800;
+h1, h2, h3 {
+    color: #172554 !important;
+    font-weight: 800 !important;
 }
 
-h2, h3 {
-    color: #1e3a5f;
-    font-weight: 700;
+/* Paragraph and general text */
+p, label {
+    color: #334155;
 }
 
-/* Paragraph text */
-p {
-    color: #475569;
+/* Custom gradient header */
+div[style*="linear-gradient"] {
+    color: #ffffff !important;
+}
+
+div[style*="linear-gradient"] h1,
+div[style*="linear-gradient"] h2,
+div[style*="linear-gradient"] h3,
+div[style*="linear-gradient"] p {
+    color: #ffffff !important;
+}
+
+/* Dark summary and disclaimer panels */
+div[style*="#1e293b"],
+div[style*="#1E293B"],
+div[style*="#1f2937"],
+div[style*="#1F2937"] {
+    color: #ffffff !important;
+}
+
+div[style*="#1e293b"] *,
+div[style*="#1E293B"] *,
+div[style*="#1f2937"] *,
+div[style*="#1F2937"] * {
+    color: #ffffff !important;
+}
+
+/* Success messages */
+div[data-testid="stAlert"] {
+    color: #ffffff !important;
+}
+
+div[data-testid="stAlert"] p {
+    color: #ffffff !important;
 }
 
 /* Metric cards */
@@ -125,10 +156,15 @@ p {
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
+[data-testid="stMetricLabel"],
+[data-testid="stMetricValue"] {
+    color: #172554 !important;
+}
+
 /* Buttons */
 .stButton > button {
-    background-color: #2563eb;
-    color: white;
+    background-color: #2563eb !important;
+    color: white !important;
     border-radius: 8px;
     border: none;
     padding: 8px 18px;
@@ -136,15 +172,14 @@ p {
 }
 
 .stButton > button:hover {
-    background-color: #1d4ed8;
-    color: white;
-    border: none;
+    background-color: #1d4ed8 !important;
+    color: white !important;
 }
 
 /* Tabs */
 .stTabs [data-baseweb="tab"] {
     font-weight: 600;
-    color: #334155;
+    color: #334155 !important;
 }
 
 /* Sidebar */
@@ -159,6 +194,7 @@ hr {
 
 </style>
 """, unsafe_allow_html=True)
+
 
 # ==========================================
 # 2. SESSION STATE
@@ -188,32 +224,41 @@ if "current_audit_id" not in st.session_state:
 # 3. DASHBOARD HEADER
 # ==========================================
 
-st.markdown(
-    """
-    <div style="
-        background: linear-gradient(120deg, #172554, #2563eb);
-        padding: 30px;
-        border-radius: 16px;
-        color: white;
-        margin-bottom: 20px;
+st.html("""
+<div style="
+    background: linear-gradient(120deg, #172554, #2563eb);
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+">
+    <h1 style="
+        color: #ffffff !important;
+        margin-bottom: 8px;
+        font-weight: 800;
     ">
-        <h1 style="color:white; margin-bottom:8px;">
-            👁️ VisionAccess AI
-        </h1>
-        <h3 style="color:#dbeafe;">
-            AI-Powered Visual Accessibility Auditor
-        </h3>
-        <p style="color:#eff6ff; font-size:16px;">
-            Analyze website screenshots, detect potential
-            accessibility issues, and generate intelligent
-            recommendations using specialized AI agents.
-        </p>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+        👁️ VisionAccess AI
+    </h1>
+
+    <h3 style="
+        color: #ffffff !important;
+        font-weight: 700;
+    ">
+        AI-Powered Visual Accessibility Auditor
+    </h3>
+
+    <p style="
+        color: #ffffff !important;
+        font-size: 16px;
+    ">
+        Analyze website screenshots, detect potential
+        accessibility issues, and generate intelligent
+        recommendations using specialized AI agents.
+    </p>
+</div>
+""")
 
 st.divider()
+
 
 
 # ==========================================
