@@ -748,6 +748,27 @@ def create_audit_snapshot(workflow_result):
     }
 
 
+
+# ==========================================
+# 5B. AUDIT MODE
+# ==========================================
+
+from upgrade_features import (
+    render_website_audit,
+    render_upgrade_studio
+)
+
+audit_mode = st.radio(
+    "Choose audit mode",
+    ["Screenshot Audit", "Website URL Audit"],
+    horizontal=True,
+    key="visionaccess_audit_mode"
+)
+
+if audit_mode == "Website URL Audit":
+    render_website_audit()
+    st.stop()
+
 # ==========================================
 # 6. IMAGE UPLOAD
 # ==========================================
@@ -761,7 +782,7 @@ uploaded_file = st.file_uploader(
 if uploaded_file is None:
 
     st.info(
-        "Please upload a PNG or JPG screenshot to begin."
+        "Upload a PNG or JPG screenshot to begin Screenshot Audit, or choose Website URL Audit above."
     )
 
     st.stop()
@@ -1280,7 +1301,9 @@ tabs = st.tabs(
         "Audit & Reports",
         "Downloads",
         "AI Chatbot",
-        "Audit History"
+        "Audit History",
+        "Upgrade Studio"
+    
     ],
     key="main_dashboard_tabs",
     on_change="rerun"
@@ -2672,6 +2695,18 @@ with tabs[10]:
     )
 
     
+
+
+
+# ==========================================
+# TAB 12 - UPGRADE STUDIO
+# ==========================================
+
+with tabs[11]:
+    render_upgrade_studio(
+        workflow_result=workflow_result,
+        uploaded_image=image
+    )
 
 
 # ==========================================
