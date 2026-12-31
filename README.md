@@ -137,8 +137,7 @@ It does not independently verify complete WCAG compliance, keyboard accessibilit
 VisionAccess AI demonstrates how a coordinated multi-agent architecture can support visual accessibility analysis, explain potential issues, and generate actionable recommendations through an interactive dashboard.
 
 ![alt text](image.png)
-or
-![alt text](AdobeExpressPhotos_bb197d1f76a6438ab7ce97bebbf13d3e_CopyEdited.png)
+
 
 ## Project Status
 
