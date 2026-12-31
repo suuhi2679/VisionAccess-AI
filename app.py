@@ -883,7 +883,7 @@ with col2:
 st.image(
     image,
     caption="Uploaded Website Screenshot",
-    width="stretch"
+    use_container_width=True
 )
 
 col1, col2 = st.columns(2)
