@@ -78,7 +78,17 @@ p, label, span, div {
 [data-testid="stMetricValue"] {
     color: #111827 !important;
 }
+/* Fix text visibility inside green success boxes */
+div[data-testid="stAlert"][data-baseweb="notification"] {
+    color: #14532d !important;
+}
 
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] strong {
+    color: #14532d !important;
+    font-weight: 600 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
