@@ -138,13 +138,20 @@ div[style*="#1F2937"] * {
     color: #ffffff !important;
 }
 
-/* Success messages */
+/* Accessible information, success, warning and error messages */
 div[data-testid="stAlert"] {
-    color: #ffffff !important;
+    color: #172554 !important;
 }
 
-div[data-testid="stAlert"] p {
-    color: #ffffff !important;
+div[data-testid="stAlert"] * {
+    color: #172554 !important;
+}
+
+/* Keep alert text readable against Streamlit's light alert backgrounds */
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] li {
+    color: #172554 !important;
 }
 
 /* Metric cards */
@@ -174,6 +181,29 @@ div[data-testid="stAlert"] p {
 .stButton > button:hover {
     background-color: #1d4ed8 !important;
     color: white !important;
+}
+
+/* Download buttons: keep labels readable on dark/light themes */
+div[data-testid="stDownloadButton"] button {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border: 1px solid #1d4ed8 !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+div[data-testid="stDownloadButton"] button *,
+div[data-testid="stDownloadButton"] button p,
+div[data-testid="stDownloadButton"] button span {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+div[data-testid="stDownloadButton"] button:hover {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+}
+div[data-testid="stDownloadButton"] button:focus {
+    outline: 3px solid #f59e0b !important;
+    outline-offset: 2px !important;
 }
 
 /* Tabs */

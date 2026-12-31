@@ -18,6 +18,9 @@ It uses a multi-agent workflow to detect issues, classify their severity, explai
 ## Key Features
 
 - Website screenshot analysis
+- Multi-page same-origin public website scanning (bounded to 10 pages)
+- axe-core automated accessibility rules with WCAG tags and rule guidance
+- Limited keyboard Tab-focus sampling on the first scanned page
 - OCR-based text extraction using EasyOCR
 - Visual contrast estimation
 - Layout and text-overlap detection
@@ -98,6 +101,7 @@ VisionAccess-AI-Project/
 
 ```bash
 pip install -r requirements.txt
+python -m playwright install chromium
 ```
 
 5. Configure your Gemini API key in a local `.env` file:
@@ -122,7 +126,7 @@ SQLite stores audit history and summary information locally, allowing previous a
 
 The application provides preliminary screenshot-based accessibility checks. Its contrast and layout findings are heuristic estimates, and its accessibility score is project-specific.
 
-It does not independently verify complete WCAG compliance, keyboard accessibility, semantic HTML, or screen-reader behavior.
+The website scanner uses axe-core and selected structural checks, plus a limited Tab-key focus sample. Automated checks do not prove complete WCAG conformance and cannot fully assess screen-reader behavior, all keyboard interactions, dynamic states, or every user journey. Manually review findings.
 
 ## Future Enhancements
 
